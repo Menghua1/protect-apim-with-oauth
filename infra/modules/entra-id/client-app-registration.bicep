@@ -26,6 +26,8 @@ param tags object
 @description('The name of the client app registration')
 param name string
 
+@description('The service management reference, if required by the tenant')
+param serviceManagementReference string
 //=============================================================================
 // Resources
 //=============================================================================
@@ -36,6 +38,7 @@ resource clientAppRegistration 'Microsoft.Graph/applications@v1.0' = {
 
   // Add a 'HideApp' tag to hide the app from the end-users in the My Apps portal
   tags: concat(helpers.flattenTags(tags), ['HideApp'])
+  serviceManagementReference: serviceManagementReference != '' ? serviceManagementReference : null
 }
 
 resource clientServicePrincipal 'Microsoft.Graph/servicePrincipals@v1.0' = {

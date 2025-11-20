@@ -25,6 +25,9 @@ param location string
 @description('The name of the environment to deploy to')
 param environmentName string
 
+@description('The service management reference, if required by the tenant')
+param serviceManagementReference string = ''
+
 //=============================================================================
 // Variables
 //=============================================================================
@@ -76,6 +79,7 @@ module apimAppRegistration 'modules/entra-id/apim-app-registration.bicep' = {
     tags: tags
     name: apiManagementSettings.appRegistrationName
     identifierUri: apiManagementSettings.appRegistrationIdentifierUri
+    serviceManagementReference: serviceManagementReference
   }
 }
 
@@ -84,6 +88,7 @@ module validClientAppRegistration 'modules/entra-id/client-app-registration.bice
   params: {
     tags: tags
     name: validClientAppRegistrationName
+    serviceManagementReference: serviceManagementReference
   }
   dependsOn: [
     apimAppRegistration
@@ -109,6 +114,7 @@ module invalidClientAppRegistration 'modules/entra-id/client-app-registration.bi
   params: {
     tags: tags
     name: invalidClientAppRegistrationName
+    serviceManagementReference: serviceManagementReference
   }
   dependsOn: [
     apimAppRegistration
